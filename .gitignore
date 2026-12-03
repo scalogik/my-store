@@ -1,0 +1,41 @@
+# dependencies
+node_modules
+.pnp
+.pnp.*
+.yarn/*
+
+# next.js
+.next
+out
+next-env.d.ts
+*.tsbuildinfo
+
+# production
+build
+
+# environment variables (never commit secrets; .env.example is the template)
+.env
+.env.local
+.env.*.local
+.env.development
+.env.production
+!.env.example
+
+# logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# testing
+coverage
+
+# vercel
+.vercel
+
+# editor / OS
+.DS_Store
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.pem

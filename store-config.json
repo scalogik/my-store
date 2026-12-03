@@ -1,0 +1,94 @@
+{
+  "brand": {
+    "name": "Oak & Ember",
+    "tagline": "Thoughtfully made goods for slow mornings",
+    "logoEmoji": "🔥",
+    "metaTitle": "Oak & Ember — Home & Lifestyle Goods",
+    "metaDescription": "Small-batch candles, ceramics and textiles for a calmer home."
+  },
+  "colors": {
+    "background": "#faf7f2",
+    "surface": "#ffffff",
+    "text": "#2b2622",
+    "mutedText": "#7a706a",
+    "primary": "#c2552d",
+    "primaryText": "#ffffff",
+    "border": "#e9e2d8",
+    "accent": "#f3e9dc"
+  },
+  "store": {
+    "currency": "usd",
+    "locale": "en-US",
+    "shippingCountries": ["US", "CA", "GB", "FR", "DE", "AU"]
+  },
+  "text": {
+    "hero": {
+      "title": "Objects that make home feel like home",
+      "subtitle": "Small-batch candles, ceramics and textiles, made to be used every day.",
+      "buttonLabel": "Shop the collection"
+    },
+    "productsHeading": "The Collection",
+    "addToCart": "Add to cart",
+    "added": "Added ✓",
+    "cart": {
+      "title": "Your cart",
+      "openLabel": "Open cart",
+      "closeLabel": "Close cart",
+      "empty": "Your cart is empty.",
+      "continueShopping": "Continue shopping",
+      "subtotal": "Subtotal",
+      "shippingNote": "Shipping and taxes are calculated at checkout.",
+      "checkoutButton": "Checkout",
+      "checkingOut": "Redirecting to Stripe…",
+      "remove": "Remove",
+      "increase": "Increase quantity",
+      "decrease": "Decrease quantity",
+      "error": "Something went wrong starting checkout. Please try again."
+    },
+    "success": {
+      "title": "Thank you for your order!",
+      "message": "Your payment was successful. A receipt is on its way to your email.",
+      "buttonLabel": "Back to the store"
+    },
+    "canceled": "Checkout was canceled. Your cart is still saved.",
+    "footer": "© {year} Oak & Ember. All rights reserved."
+  },
+  "products": [
+    {
+      "id": "ember-candle",
+      "name": "Ember Soy Candle",
+      "description": "Hand-poured soy wax with notes of cedar, amber and warm vanilla. 50-hour burn.",
+      "price": 28,
+      "emoji": "🕯️",
+      "image": null,
+      "background": "#f6dcc8"
+    },
+    {
+      "id": "stoneware-mug",
+      "name": "Stoneware Mug",
+      "description": "Wheel-thrown ceramic mug with a speckled glaze. Dishwasher and microwave safe.",
+      "price": 24,
+      "emoji": "☕",
+      "image": null,
+      "background": "#e3e8d8"
+    },
+    {
+      "id": "linen-throw",
+      "name": "Linen Throw Blanket",
+      "description": "Stonewashed European linen that gets softer with every wash. 130 × 170 cm.",
+      "price": 89,
+      "emoji": "🧶",
+      "image": null,
+      "background": "#dde6ee"
+    },
+    {
+      "id": "oak-tray",
+      "name": "Oak Serving Tray",
+      "description": "Solid white oak tray finished with food-safe oil. Perfect for breakfast in bed.",
+      "price": 58,
+      "emoji": "🪵",
+      "image": null,
+      "background": "#efe0c9"
+    }
+  ]
+}
