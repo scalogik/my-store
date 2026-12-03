@@ -1,0 +1,255 @@
+/* Order section */
+.order {
+  background: var(--color-dark);
+  color: var(--color-dark-text);
+}
+
+.order .section-sub {
+  color: var(--color-dark-text);
+  opacity: 0.75;
+}
+
+.order-grid {
+  display: grid;
+  gap: 2rem;
+  align-items: center;
+  max-width: 980px;
+  margin: 0 auto;
+}
+
+.order-visual {
+  display: none;
+  place-items: center;
+  padding: 2rem;
+  border-radius: 32px;
+  background: radial-gradient(circle at 50% 40%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%);
+}
+
+.order-stamp {
+  width: 78%;
+  height: auto;
+}
+
+.order-panel {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.offer-list {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.offer {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.05rem 1.1rem;
+  border-radius: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.04);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.offer:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+}
+
+.offer-active {
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+}
+
+.offer input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  cursor: pointer;
+}
+
+.offer:has(input:focus-visible) {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.offer-radio {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.offer-active .offer-radio {
+  border-color: var(--color-accent);
+}
+
+.offer-active .offer-radio::after {
+  content: "";
+  position: absolute;
+  inset: 4px;
+  border-radius: 50%;
+  background: var(--color-accent);
+}
+
+.offer-main {
+  flex: 1;
+  display: grid;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.offer-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-weight: 700;
+  font-size: 1.05rem;
+}
+
+.offer-badge {
+  padding: 0.12rem 0.55rem;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-accent-text);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.offer-desc {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.offer-price {
+  display: grid;
+  justify-items: end;
+  gap: 0.1rem;
+  text-align: right;
+}
+
+.offer-price strong {
+  font-size: 1.3rem;
+  line-height: 1.2;
+}
+
+.offer-compare {
+  display: grid;
+  justify-items: end;
+  font-size: 0.8rem;
+}
+
+.offer-compare s {
+  opacity: 0.55;
+}
+
+.offer-compare em {
+  font-style: normal;
+  font-weight: 700;
+  color: var(--color-accent);
+}
+
+.order-included {
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.9rem;
+}
+
+.order-included li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  opacity: 0.85;
+}
+
+.order-included svg {
+  color: var(--color-accent);
+}
+
+@media (min-width: 900px) {
+  .order-grid {
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 3rem;
+  }
+  .order-visual {
+    display: grid;
+  }
+}
+
+/* Guarantee */
+.guarantee {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: center;
+  padding: 2.5rem 1.5rem;
+  border-radius: 28px;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  text-align: center;
+}
+
+.guarantee p {
+  max-width: 56ch;
+  margin: 0.75rem auto 0;
+  color: var(--color-muted-text);
+}
+
+.guarantee-badge {
+  display: grid;
+  place-content: center;
+  width: 104px;
+  height: 104px;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
+  border: 5px solid var(--color-accent);
+  text-align: center;
+  line-height: 1;
+}
+
+.guarantee-badge strong {
+  font-family: var(--font-serif), Georgia, serif;
+  font-size: 2.4rem;
+}
+
+.guarantee-badge span {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+@media (min-width: 900px) {
+  .guarantee {
+    grid-template-columns: auto 1fr auto;
+    justify-items: start;
+    gap: 2.5rem;
+    padding: 3rem 3.5rem;
+    text-align: left;
+  }
+  .guarantee p {
+    margin-left: 0;
+  }
+}
+
+/* Final CTA */
+.final-cta {
+  padding: 5rem 0;
+  background:
+    radial-gradient(700px 300px at 50% 0%, color-mix(in srgb, var(--color-accent) 22%, transparent), transparent 70%),
+    var(--color-primary);
+  color: var(--color-primary-text);
+  text-align: center;
+}
+
+.final-cta p {
+  max-width: 52ch;
+  margin: 1rem auto 2rem;
+  opacity: 0.85;
+  font-size: 1.1rem;
+}

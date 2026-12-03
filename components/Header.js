@@ -1,33 +1,73 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, useState } from "react";
 import config from "@/lib/config";
 import { useCart } from "./CartProvider";
+import Logo from "./Logo";
+import Icon from "./Icon";
 
 export default function Header() {
   const { count, openCart } = useCart();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const t = config.text;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   return (
-    <header className="header">
+    <header className={`header ${scrolled ? "header-scrolled" : ""}`}>
       <div className="container header-inner">
-        <Link href="/" className="brand">
-          <span aria-hidden="true">{config.brand.logoEmoji}</span>
-          <span>{config.brand.name}</span>
-        </Link>
-        <button
-          type="button"
-          className="cart-button"
-          onClick={openCart}
-          aria-label={`${config.text.cart.openLabel} (${count})`}
-        >
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-            <path d="M3 6h18" />
-            <path d="M16 10a4 4 0 0 1-8 0" />
-          </svg>
-          {count > 0 && <span className="cart-badge">{count}</span>}
-        </button>
+        <Logo />
+
+        <nav className="nav-desktop" aria-label="Primary">
+          {t.nav.map((item) => (
+            <a key={item.href} href={item.href}>
+              {item.label}
+            </a>
+          ))}
+        </nav>
+
+        <div className="header-actions">
+          <a href="#order" className="btn btn-primary btn-sm header-cta">
+            {t.headerCta}
+          </a>
+          <button
+            type="button"
+            className="icon-button cart-button"
+            onClick={openCart}
+            aria-label={`${t.cart.openLabel} (${count})`}
+          >
+            <Icon name="bag" />
+            {count > 0 && <span className="cart-badge">{count}</span>}
+          </button>
+          <button
+            type="button"
+            className="icon-button menu-button"
+            onClick={() => setMenuOpen((v) => !v)}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-menu"
+            aria-label={t.menuLabel}
+          >
+            <Icon name={menuOpen ? "close" : "menu"} />
+          </button>
+        </div>
       </div>
+
+      <nav id="mobile-menu" className={`nav-mobile ${menuOpen ? "nav-mobile-open" : ""}`} aria-label="Mobile" inert={!menuOpen}>
+        {t.nav.map((item) => (
+          <a key={item.href} href={item.href} onClick={() => setMenuOpen(false)}>
+            {item.label}
+          </a>
+        ))}
+        <a href="#order" className="btn btn-primary btn-block" onClick={() => setMenuOpen(false)}>
+          {t.headerCta}
+        </a>
+      </nav>
     </header>
   );
 }

@@ -1,34 +1,39 @@
-# Oak & Ember — Next.js store
+# DermaStamp - one-page store
 
-A mobile-friendly e-commerce store with a cart and Stripe Checkout.
+A fast, mobile-first, high-conversion one-pager (Next.js) for the DermaStamp scalp microneedling stamp.
 
-## Setup
+## Run it
 
 ```bash
 npm install
-cp .env.example .env.local   # then fill in your Stripe key
-npm run dev
+npm run dev        # http://localhost:3000
 ```
 
-Open http://localhost:3000.
+## Edit everything in `store-config.json`
 
-### Environment variables
-
-| Variable | Description |
+| Key | What it controls |
 | --- | --- |
-| `STRIPE_SECRET_KEY` | Your Stripe secret key (`sk_test_...` for testing). Server-side only. |
-| `NEXT_PUBLIC_SITE_URL` | Public URL of the site, used for Stripe success/cancel redirects. |
+| `brand` | Name, tagline, SEO title/description |
+| `colors` | The whole palette (exposed as CSS variables) |
+| `store` | Currency, free-shipping threshold, shipping rate/countries, support email, guarantee days |
+| `product` | Name, specs table, "what's in the box" |
+| `offers` | The 1 / 2 / 3-pack bundles: price, compare-at price, badge. `defaultOffer` is pre-selected |
+| `text` | Every headline, paragraph, FAQ, review, button label and cart message |
 
-Test checkout with card `4242 4242 4242 4242`, any future expiry and any CVC.
+Reviews, specs, prices and the support email are **placeholders**. Replace them with real data and real customer reviews before launch. Keep health claims compliant for your market.
 
-## Customizing
+## Page structure
 
-Everything lives in **`store-config.json`**:
+Announcement bar, sticky header, hero, trust bar, problem/solution, how it works, benefits, product spotlight, order (bundles), reviews, guarantee, FAQ, final CTA, footer with disclaimer, sticky mobile buy bar and a slide-out cart with a free-shipping progress bar.
 
-- `brand` – name, tagline, logo emoji, page title/description
-- `colors` – the whole color palette (becomes CSS variables)
-- `store` – currency, number locale, countries allowed for shipping
-- `text` – every label and message on the site
-- `products` – `id`, `name`, `description`, `price` (in major units, e.g. `28` = $28.00), `emoji`, `background`, and an optional `image` URL/path
+The product visual is an SVG (`components/StampVisual.js`) until real photos are added.
 
-Prices are read from this file on the server when creating the Stripe session, so the client can't tamper with them.
+## Plugging in Stripe later
+
+Until a key is set, the Checkout button shows a friendly "Checkout isn't live yet" message.
+
+1. `cp .env.example .env.local`
+2. Set `STRIPE_SECRET_KEY` (`sk_test_...`) and `NEXT_PUBLIC_SITE_URL`.
+3. Restart the dev server.
+
+The server route `app/api/checkout/route.js` reads prices from `store-config.json`, so the browser can never change them. It applies free shipping over the threshold and a flat rate below it.

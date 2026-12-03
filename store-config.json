@@ -1,35 +1,296 @@
 {
+  "_notes": "ALL site content lives in this file. Reviews, specs, prices, shipping rates and the support email are PLACEHOLDERS - replace them with real data before launch. Health wording must stay compliant (no cure/guarantee claims).",
   "brand": {
-    "name": "Oak & Ember",
-    "tagline": "Thoughtfully made goods for slow mornings",
-    "logoEmoji": "🔥",
-    "metaTitle": "Oak & Ember — Home & Lifestyle Goods",
-    "metaDescription": "Small-batch candles, ceramics and textiles for a calmer home."
+    "name": "DermaStamp",
+    "tagline": "At-home scalp microneedling",
+    "metaTitle": "DermaStamp | At-Home Scalp Microneedling Stamp for Thinning Hair",
+    "metaDescription": "DermaStamp is a precision titanium micro-needle stamp designed for at-home scalp microneedling. 5-minute weekly routine, 30-day money-back guarantee, free shipping over $50."
   },
   "colors": {
-    "background": "#faf7f2",
+    "background": "#fbfaf6",
     "surface": "#ffffff",
-    "text": "#2b2622",
-    "mutedText": "#7a706a",
-    "primary": "#c2552d",
+    "soft": "#f0f4f1",
+    "text": "#0f1f1c",
+    "mutedText": "#5a6a66",
+    "primary": "#0d4a42",
+    "primaryHover": "#0a3b35",
     "primaryText": "#ffffff",
-    "border": "#e9e2d8",
-    "accent": "#f3e9dc"
+    "accent": "#c9f26b",
+    "accentText": "#0b2b27",
+    "dark": "#0b2b27",
+    "darkText": "#e8f1ee",
+    "border": "#e2e8e4",
+    "star": "#f5a623",
+    "danger": "#b42318"
   },
   "store": {
     "currency": "usd",
     "locale": "en-US",
-    "shippingCountries": ["US", "CA", "GB", "FR", "DE", "AU"]
+    "freeShippingThreshold": 50,
+    "shippingFlatRate": 4.95,
+    "shippingCountries": ["US", "CA", "GB", "AU", "DE", "FR"],
+    "supportEmail": "support@example.com",
+    "guaranteeDays": 30
   },
-  "text": {
-    "hero": {
-      "title": "Objects that make home feel like home",
-      "subtitle": "Small-batch candles, ceramics and textiles, made to be used every day.",
-      "buttonLabel": "Shop the collection"
+  "product": {
+    "name": "DermaStamp Scalp Microneedling Stamp",
+    "shortName": "DermaStamp",
+    "specs": [
+      { "label": "Needles", "value": "140 titanium micro-needles" },
+      { "label": "Needle length", "value": "1.0 mm" },
+      { "label": "Stamp head", "value": "Wide 30 mm head" },
+      { "label": "Handle", "value": "Ergonomic, non-slip grip" },
+      { "label": "Cleaning", "value": "Wipe-clean, with protective case" },
+      { "label": "Routine", "value": "~5 minutes, about once a week" }
+    ],
+    "inTheBox": [
+      "1 x DermaStamp microneedling stamp",
+      "Protective travel case",
+      "Quick-start guide & weekly tracker",
+      "Cleaning wipes"
+    ]
+  },
+  "defaultOffer": "duo",
+  "offers": [
+    {
+      "id": "single",
+      "label": "1 DermaStamp",
+      "description": "Try the routine",
+      "units": 1,
+      "price": 39,
+      "compareAtPrice": 59,
+      "badge": null
     },
-    "productsHeading": "The Collection",
-    "addToCart": "Add to cart",
-    "added": "Added ✓",
+    {
+      "id": "duo",
+      "label": "2 DermaStamps",
+      "description": "Share it or keep a spare",
+      "units": 2,
+      "price": 69,
+      "compareAtPrice": 118,
+      "badge": "Most popular"
+    },
+    {
+      "id": "trio",
+      "label": "3 DermaStamps",
+      "description": "Best price per stamp",
+      "units": 3,
+      "price": 94,
+      "compareAtPrice": 177,
+      "badge": "Best value"
+    }
+  ],
+  "text": {
+    "nav": [
+      { "label": "How it works", "href": "#how-it-works" },
+      { "label": "Benefits", "href": "#benefits" },
+      { "label": "Reviews", "href": "#reviews" },
+      { "label": "FAQ", "href": "#faq" }
+    ],
+    "headerCta": "Shop now",
+    "menuLabel": "Menu",
+    "announcement": [
+      "Free shipping on orders over $50",
+      "30-day money-back guarantee",
+      "Simple 5-minute weekly routine",
+      "Secure checkout with Stripe"
+    ],
+    "hero": {
+      "eyebrow": "At-home scalp microneedling",
+      "title": "Take thinning hair into your own hands.",
+      "subtitle": "DermaStamp is a precision micro-needle stamp that makes scalp microneedling simple, controlled and affordable - right from your bathroom, in about 5 minutes a week.",
+      "bullets": [
+        "140 titanium micro-needles on a wide stamp head",
+        "Stamp, don't drag: even, controlled coverage",
+        "Pairs with the hair-care routine you already use"
+      ],
+      "primaryCta": "Get DermaStamp",
+      "secondaryCta": "See how it works",
+      "ratingValue": 4.7,
+      "ratingLabel": "{rating}/5 from early customers",
+      "floatGuarantee": "30-day guarantee",
+      "floatShipping": "Free shipping $50+"
+    },
+    "trust": [
+      { "icon": "refresh", "title": "30-day guarantee", "text": "Not for you? Return it." },
+      { "icon": "truck", "title": "Free shipping", "text": "On orders over $50" },
+      { "icon": "lock", "title": "Secure checkout", "text": "Powered by Stripe" },
+      { "icon": "clock", "title": "5 minutes a week", "text": "Easy to stick with" }
+    ],
+    "problem": {
+      "eyebrow": "The problem",
+      "title": "Thinning hair is frustrating. Most options make it harder.",
+      "points": [
+        {
+          "icon": "droplet",
+          "title": "Products stay on the surface",
+          "text": "Shampoos, serums and sprays are everywhere, but it can be hard to know if they are doing anything at all."
+        },
+        {
+          "icon": "box",
+          "title": "Clinic sessions add up",
+          "text": "Professional microneedling can cost hundreds of dollars per visit, plus travel and scheduling."
+        },
+        {
+          "icon": "clock",
+          "title": "Consistency is hard",
+          "text": "Complicated routines get abandoned. The best routine is the one you actually keep doing."
+        }
+      ]
+    },
+    "solution": {
+      "eyebrow": "The solution",
+      "title": "Meet DermaStamp.",
+      "text": "Microneedling uses very fine needles to create tiny, controlled micro-channels in the skin. Small studies have looked at scalp microneedling alongside topical treatments, and many people now build it into their routine at home. DermaStamp is designed to make that step easy, consistent and affordable.",
+      "cta": "Choose your pack"
+    },
+    "steps": {
+      "eyebrow": "How it works",
+      "title": "A simple routine in three steps",
+      "items": [
+        {
+          "title": "Prep",
+          "text": "Cleanse and dry your scalp, then wipe the stamp head with the included cleaning wipe."
+        },
+        {
+          "title": "Stamp",
+          "text": "Press gently and lift, section by section. Stamp, don't drag, and let the needles do the work."
+        },
+        {
+          "title": "Care",
+          "text": "Apply your usual topical treatment if advised, then clean and store the stamp in its case."
+        }
+      ],
+      "note": "Follow the included guide for needle depth, frequency and aftercare."
+    },
+    "benefits": {
+      "eyebrow": "Why DermaStamp",
+      "title": "Designed to be easy to use and easy to keep using",
+      "items": [
+        { "icon": "grid", "title": "Wide stamp head", "text": "Covers more scalp per press than a small roller, so each session is quick." },
+        { "icon": "zap", "title": "Fine titanium needles", "text": "140 fine micro-needles, precisely spaced for even coverage." },
+        { "icon": "heart", "title": "Comfortable grip", "text": "Ergonomic, non-slip handle that is easy to control at any angle." },
+        { "icon": "droplet", "title": "Easy to clean", "text": "Wipe-clean design with a protective case between uses." },
+        { "icon": "box", "title": "Travel ready", "text": "Compact enough to keep in a drawer or take on the road." },
+        { "icon": "shield", "title": "Risk-free to try", "text": "Backed by a 30-day money-back guarantee." }
+      ]
+    },
+    "spotlight": {
+      "eyebrow": "The product",
+      "title": "Small device. Thoughtful details.",
+      "specsTitle": "Specifications",
+      "boxTitle": "What's in the box"
+    },
+    "offers": {
+      "eyebrow": "Order",
+      "title": "Choose your pack",
+      "subtitle": "Every order is covered by our 30-day money-back guarantee.",
+      "save": "Save {percent}%",
+      "perUnit": "{price} each",
+      "addToCart": "Add to cart",
+      "added": "Added to cart",
+      "included": [
+        "Free shipping on orders over $50",
+        "Quick-start guide & weekly tracker",
+        "30-day money-back guarantee"
+      ]
+    },
+    "reviews": {
+      "eyebrow": "Reviews",
+      "title": "What early customers say",
+      "badgeLabel": "Sample review - replace with real reviews",
+      "items": [
+        {
+          "name": "Marcus T.",
+          "rating": 5,
+          "title": "Easy to build into my week",
+          "body": "I was nervous about microneedling at home, but the stamp is simple and the guide is clear. I do it Sunday evenings and it takes five minutes."
+        },
+        {
+          "name": "Priya S.",
+          "rating": 5,
+          "title": "Feels well made",
+          "body": "The handle is comfortable and the case keeps everything clean. Much cheaper than going to a clinic. It's too early to judge results, but the routine is easy."
+        },
+        {
+          "name": "Daniel R.",
+          "rating": 4,
+          "title": "Good value, simple to use",
+          "body": "I use it alongside my usual routine. Light pressure is all you need. Shipping was quick and the instructions were helpful."
+        },
+        {
+          "name": "Sofia L.",
+          "rating": 5,
+          "title": "Love the wide head",
+          "body": "I tried a roller before and it took forever. The wider head covers my scalp in a fraction of the time."
+        },
+        {
+          "name": "James W.",
+          "rating": 5,
+          "title": "Great for staying consistent",
+          "body": "The weekly tracker keeps me honest. Eight weeks in and I'm sticking to it, which is the hard part for me."
+        },
+        {
+          "name": "Hannah K.",
+          "rating": 4,
+          "title": "Nice packaging, clear guide",
+          "body": "Arrived well packaged with everything I needed. I appreciate that the guide is honest that results vary from person to person."
+        }
+      ]
+    },
+    "guarantee": {
+      "title": "30-day money-back guarantee",
+      "text": "Try DermaStamp for 30 days. If it isn't right for you, contact us and we'll make it right with a return and refund, no awkward questions.",
+      "cta": "Order risk-free"
+    },
+    "faq": {
+      "eyebrow": "FAQ",
+      "title": "Questions, answered",
+      "items": [
+        {
+          "q": "Does it hurt?",
+          "a": "Most people describe a mild prickling sensation. Use light pressure and follow the guide. If you feel sharp pain, stop."
+        },
+        {
+          "q": "How often should I use it?",
+          "a": "Many routines use a stamp about once a week. The quick-start guide includes recommended depth, pressure and frequency."
+        },
+        {
+          "q": "Will it work for me?",
+          "a": "Results vary from person to person and can take months of consistent use, if they come at all. DermaStamp is a tool and is not a cure or a guaranteed treatment for hair loss."
+        },
+        {
+          "q": "Who should not use it?",
+          "a": "Do not use it on irritated, broken or infected skin, or if you have a scalp condition, a bleeding disorder or are pregnant, unless your doctor says it's fine. If in doubt, talk to a healthcare professional first."
+        },
+        {
+          "q": "How do I clean it?",
+          "a": "Wipe the head with the included cleaning wipe or isopropyl alcohol before and after every use, let it dry, and store it in its case. Never share your stamp."
+        },
+        {
+          "q": "How fast is shipping?",
+          "a": "Orders usually ship within 1-2 business days. Shipping is free over $50 and a flat $4.95 below that."
+        },
+        {
+          "q": "What if I change my mind?",
+          "a": "You have 30 days from delivery to request a return and refund. Email us and we'll take care of it."
+        }
+      ]
+    },
+    "finalCta": {
+      "title": "Start your routine today.",
+      "text": "Join the early customers building a simple weekly habit, backed by a 30-day guarantee.",
+      "cta": "Get DermaStamp"
+    },
+    "sticky": {
+      "from": "From {price}",
+      "cta": "Order now"
+    },
+    "footer": {
+      "contactLabel": "Contact",
+      "disclaimer": "These statements have not been evaluated by any regulatory authority. DermaStamp is a cosmetic tool and is not intended to diagnose, treat, cure or prevent any disease. Results vary. Consult a healthcare professional before use, especially if you have a scalp or skin condition.",
+      "copyright": "© {year} {brand}. All rights reserved."
+    },
     "cart": {
       "title": "Your cart",
       "openLabel": "Open cart",
@@ -38,57 +299,21 @@
       "continueShopping": "Continue shopping",
       "subtotal": "Subtotal",
       "shippingNote": "Shipping and taxes are calculated at checkout.",
+      "freeShippingAway": "You're {amount} away from free shipping",
+      "freeShippingUnlocked": "You've unlocked free shipping!",
       "checkoutButton": "Checkout",
-      "checkingOut": "Redirecting to Stripe…",
+      "checkingOut": "Redirecting to Stripe...",
       "remove": "Remove",
       "increase": "Increase quantity",
       "decrease": "Decrease quantity",
-      "error": "Something went wrong starting checkout. Please try again."
+      "error": "Something went wrong starting checkout. Please try again.",
+      "notConfigured": "Checkout isn't live yet. Payments will be available very soon."
     },
     "success": {
       "title": "Thank you for your order!",
-      "message": "Your payment was successful. A receipt is on its way to your email.",
+      "message": "Your payment was successful. A receipt is on its way to your email, and we'll let you know as soon as your DermaStamp ships.",
       "buttonLabel": "Back to the store"
     },
-    "canceled": "Checkout was canceled. Your cart is still saved.",
-    "footer": "© {year} Oak & Ember. All rights reserved."
-  },
-  "products": [
-    {
-      "id": "ember-candle",
-      "name": "Ember Soy Candle",
-      "description": "Hand-poured soy wax with notes of cedar, amber and warm vanilla. 50-hour burn.",
-      "price": 28,
-      "emoji": "🕯️",
-      "image": null,
-      "background": "#f6dcc8"
-    },
-    {
-      "id": "stoneware-mug",
-      "name": "Stoneware Mug",
-      "description": "Wheel-thrown ceramic mug with a speckled glaze. Dishwasher and microwave safe.",
-      "price": 24,
-      "emoji": "☕",
-      "image": null,
-      "background": "#e3e8d8"
-    },
-    {
-      "id": "linen-throw",
-      "name": "Linen Throw Blanket",
-      "description": "Stonewashed European linen that gets softer with every wash. 130 × 170 cm.",
-      "price": 89,
-      "emoji": "🧶",
-      "image": null,
-      "background": "#dde6ee"
-    },
-    {
-      "id": "oak-tray",
-      "name": "Oak Serving Tray",
-      "description": "Solid white oak tray finished with food-safe oil. Perfect for breakfast in bed.",
-      "price": 58,
-      "emoji": "🪵",
-      "image": null,
-      "background": "#efe0c9"
-    }
-  ]
+    "canceled": "Checkout was canceled. Your cart is still saved."
+  }
 }

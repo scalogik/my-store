@@ -1,14 +1,16 @@
 import Stripe from "stripe";
-import config, { getProduct } from "@/lib/config";
+import config, { getOffer } from "@/lib/config";
 
 export const runtime = "nodejs";
 
 export async function POST(request) {
   const secretKey = process.env.STRIPE_SECRET_KEY;
-  if (!secretKey) {
+
+  // Stripe is plugged in later: until a real key is set, respond gracefully.
+  if (!secretKey || secretKey.includes("replace_me")) {
     return Response.json(
-      { error: "STRIPE_SECRET_KEY is not set. Add it to .env.local." },
-      { status: 500 }
+      { error: "Stripe is not configured yet. Set STRIPE_SECRET_KEY in .env.local.", code: "not_configured" },
+      { status: 503 }
     );
   }
 
@@ -21,25 +23,23 @@ export async function POST(request) {
 
   const requested = Array.isArray(body?.items) ? body.items : [];
 
-  // Prices always come from store-config.json on the server — never from the client.
+  // Prices always come from store-config.json on the server, never from the client.
   const lineItems = [];
+  let subtotal = 0;
   for (const item of requested) {
-    const product = getProduct(item?.id);
+    const offer = getOffer(item?.id);
     const quantity = Math.floor(Number(item?.quantity));
-    if (!product || !Number.isFinite(quantity) || quantity < 1 || quantity > 99) continue;
+    if (!offer || !Number.isFinite(quantity) || quantity < 1 || quantity > 99) continue;
 
+    subtotal += offer.price * quantity;
     lineItems.push({
       quantity,
       price_data: {
         currency: config.store.currency,
-        unit_amount: Math.round(product.price * 100),
+        unit_amount: Math.round(offer.price * 100),
         product_data: {
-          name: product.name,
-          description: product.description,
-          // Stripe only accepts publicly reachable absolute URLs for images.
-          ...(product.image && /^https:\/\//.test(product.image)
-            ? { images: [product.image] }
-            : {}),
+          name: `${config.product.name} - ${offer.label}`,
+          description: offer.description,
         },
       },
     });
@@ -50,6 +50,7 @@ export async function POST(request) {
   }
 
   const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL || new URL(request.url).origin).replace(/\/$/, "");
+  const freeShipping = subtotal >= config.store.freeShippingThreshold;
 
   try {
     const stripe = new Stripe(secretKey);
@@ -58,21 +59,24 @@ export async function POST(request) {
       line_items: lineItems,
       success_url: `${siteUrl}/success?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${siteUrl}/?canceled=1`,
-      ...(config.store.shippingCountries?.length
-        ? {
-            shipping_address_collection: {
-              allowed_countries: config.store.shippingCountries,
+      shipping_address_collection: { allowed_countries: config.store.shippingCountries },
+      shipping_options: [
+        {
+          shipping_rate_data: {
+            type: "fixed_amount",
+            display_name: freeShipping ? "Free shipping" : "Standard shipping",
+            fixed_amount: {
+              amount: freeShipping ? 0 : Math.round(config.store.shippingFlatRate * 100),
+              currency: config.store.currency,
             },
-          }
-        : {}),
+          },
+        },
+      ],
     });
 
     return Response.json({ url: session.url });
   } catch (err) {
     console.error("Stripe error:", err);
-    return Response.json(
-      { error: err?.message || "Could not create checkout session." },
-      { status: 500 }
-    );
+    return Response.json({ error: err?.message || "Could not create checkout session." }, { status: 500 });
   }
 }

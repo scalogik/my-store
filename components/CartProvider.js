@@ -1,13 +1,13 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
-import { getProduct } from "@/lib/config";
+import { getOffer } from "@/lib/config";
 
 const CartContext = createContext(null);
-const STORAGE_KEY = "my-store-cart";
+const STORAGE_KEY = "dermastamp-cart";
 
 export function CartProvider({ children }) {
-  // items: [{ id, quantity }]
+  // items: [{ id: offerId, quantity }]
   const [items, setItems] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
@@ -16,7 +16,7 @@ export function CartProvider({ children }) {
     try {
       const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
       if (Array.isArray(saved)) {
-        setItems(saved.filter((i) => getProduct(i.id) && i.quantity > 0));
+        setItems(saved.filter((i) => getOffer(i.id) && i.quantity > 0));
       }
     } catch {
       // ignore corrupted storage
@@ -32,7 +32,7 @@ export function CartProvider({ children }) {
     setItems((prev) => {
       const existing = prev.find((i) => i.id === id);
       if (existing) {
-        return prev.map((i) => (i.id === id ? { ...i, quantity: i.quantity + 1 } : i));
+        return prev.map((i) => (i.id === id ? { ...i, quantity: Math.min(i.quantity + 1, 99) } : i));
       }
       return [...prev, { id, quantity: 1 }];
     });
@@ -46,32 +46,19 @@ export function CartProvider({ children }) {
     );
   }, []);
 
-  const removeItem = useCallback((id) => {
-    setItems((prev) => prev.filter((i) => i.id !== id));
-  }, []);
-
+  const removeItem = useCallback((id) => setItems((prev) => prev.filter((i) => i.id !== id)), []);
   const clear = useCallback(() => setItems([]), []);
+  const openCart = useCallback(() => setIsOpen(true), []);
+  const closeCart = useCallback(() => setIsOpen(false), []);
 
   const value = useMemo(() => {
     const lines = items
-      .map((i) => ({ ...i, product: getProduct(i.id) }))
-      .filter((l) => l.product);
+      .map((i) => ({ ...i, offer: getOffer(i.id) }))
+      .filter((l) => l.offer);
     const count = lines.reduce((sum, l) => sum + l.quantity, 0);
-    const subtotal = lines.reduce((sum, l) => sum + l.quantity * l.product.price, 0);
-    return {
-      items,
-      lines,
-      count,
-      subtotal,
-      isOpen,
-      openCart: () => setIsOpen(true),
-      closeCart: () => setIsOpen(false),
-      addItem,
-      setQuantity,
-      removeItem,
-      clear,
-    };
-  }, [items, isOpen, addItem, setQuantity, removeItem, clear]);
+    const subtotal = lines.reduce((sum, l) => sum + l.quantity * l.offer.price, 0);
+    return { items, lines, count, subtotal, isOpen, openCart, closeCart, addItem, setQuantity, removeItem, clear };
+  }, [items, isOpen, openCart, closeCart, addItem, setQuantity, removeItem, clear]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
